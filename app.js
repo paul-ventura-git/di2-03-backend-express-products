@@ -1,5 +1,5 @@
 const express = require("express");
-
+const cors = require("cors");
 const productsRoutes = require("./routes/products.routes");
 const customersRoutes = require("./routes/customers.routes");
 const ordersRoutes = require("./routes/orders.routes");
@@ -7,6 +7,7 @@ const ordersRoutes = require("./routes/orders.routes");
 const app = express();
 
 app.use(express.json());
+app.use(cors());
 
 app.use("/products", productsRoutes);
 app.use("/customers", customersRoutes);
