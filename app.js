@@ -7,6 +7,8 @@ const ordersRoutes = require("./routes/orders.routes");
 const app = express();
 
 app.use(express.json());
+
+// Middleware
 app.use(cors());
 
 app.use("/products", productsRoutes);
