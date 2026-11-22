@@ -14,6 +14,8 @@ const authorizeMiddleware = require('../middleware/authorize.middleware');
  *     description: Retorna el listado de productos.
  *     tags:
  *       - Products
+ *     security:
+ *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Listado de productos obtenido correctamente.

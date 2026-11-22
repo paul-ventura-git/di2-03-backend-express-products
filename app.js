@@ -1,5 +1,7 @@
+require('dotenv').config();
 const express = require("express");
 const cors = require("cors");
+const authRoutes = require('./routes/auth.routes');
 const productsRoutes = require("./routes/products.routes");
 const customersRoutes = require("./routes/customers.routes");
 const ordersRoutes = require("./routes/orders.routes");

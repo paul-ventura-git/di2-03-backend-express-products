@@ -11,6 +11,17 @@ const options = {
             description: 'Documentación de la API REST de NodeJS'
         },
 
+        components: {
+            securitySchemes: {
+                bearerAuth: {
+                    type: 'http',
+                    scheme: 'bearer',
+                    bearerFormat: 'JWT',
+                    description: 'Introduce tu JWT'
+                }
+            }
+        },
+
         servers: [
             {
                 url: 'http://localhost:8080',

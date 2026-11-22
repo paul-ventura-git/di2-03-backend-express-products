@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": "6a99d6c9-00ff-41ec-bc87-62db41e1899a",
+    "name": "Administrador",
+    "email": "admin@example.com",
+    "password": "$2b$10$LGOPtgCcciNIczC9MuyjIepsGIlXvYlm9WIV0kuPQ687n6K5zF15W",
+    "role": "user",
+    "createdAt": "2026-11-22T12:22:44.776Z"
+  },
+  {
+    "id": "4bab371e-3fde-406a-962a-33c4e6dde5fb",
+    "name": "Juan Pérez",
+    "email": "juan@example.com",
+    "password": "$2b$10$Q.p8Tgu0f1Qn8k6S551vO.FITxvSU4iCQa02AfnK8vusTYk7thpo2",
+    "role": "user",
+    "createdAt": "2026-11-22T12:24:23.125Z"
+  }
+]
