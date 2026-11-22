@@ -1,6 +1,17 @@
 {
   "products": [
-
+    {
+      "id": "7b35eeb359ba255c214347af7f0ee3b0",
+      "title": "Chalina de invierno",
+      "description": "Chalina de invierno a cuadros tipo Harry Potter - Slytherin",
+      "category": "Ropa",
+      "price": "500",
+      "discount": "0.1",
+      "rating": "5",
+      "stock": "10",
+      "brand": "London",
+      "weight": "300"
+    },
     {
       "id": "ca0a984eb315d4351b8efa2be11ce50f",
       "title": "Camisa negra",
