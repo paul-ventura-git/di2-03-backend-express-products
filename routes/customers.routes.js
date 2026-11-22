@@ -3,10 +3,45 @@ const router = express.Router();
 
 const customersController = require("../controllers/customers.controller");
 
-router.get("/", customersController.getCustomers);
-router.get("/:id", customersController.getCustomer);
-router.post("/", customersController.createCustomer);
-router.put("/:id", customersController.updateCustomer);
-router.delete("/:id", customersController.deleteCustomer);
+const authMiddleware = require('../middleware/auth.middleware');
+const authorizeMiddleware = require('../middleware/authorize.middleware');
+
+// Consultar productos: cualquier usuario autenticado
+router.get(
+    '/',
+    authMiddleware,
+    customersController.getCustomers
+);
+
+// Consultar producto por id: cualquier usuario autenticado
+router.get(
+    '/:id',
+    authMiddleware,
+    customersController.getCustomer
+);
+
+// Crear productos: solo administradores
+router.post(
+    '/',
+    authMiddleware,
+    authorizeMiddleware('admin'),
+    customersController.createCustomer
+);
+
+// Actualizar productos: solo administradores
+router.put(
+    '/:id',
+    authMiddleware,
+    authorizeMiddleware('admin'),
+    customersController.updateCustomer
+);
+
+// Eliminar productos: solo administradores
+router.delete(
+    '/:id',
+    authMiddleware,
+    authorizeMiddleware('admin'),
+    customersController.deleteCustomer
+);
 
 module.exports = router;

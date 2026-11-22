@@ -3,6 +3,9 @@ const router = express.Router();
 
 const productsController = require("../controllers/products.controller");
 
+const authMiddleware = require('../middleware/auth.middleware');
+const authorizeMiddleware = require('../middleware/authorize.middleware');
+
 /**
  * @openapi
  * /products:
@@ -56,10 +59,43 @@ const productsController = require("../controllers/products.controller");
  *       400:
  *         description: Datos inválidos.
  */
-router.get('/', productsController.getProducts);
-router.get("/:id", productsController.getProduct);
-router.post("/", productsController.createProduct);
-router.put("/:id", productsController.updateProduct);
-router.delete("/:id", productsController.deleteProduct);
+
+// Consultar productos: cualquier usuario autenticado
+router.get(
+    '/',
+    authMiddleware,
+    productsController.getProducts
+);
+
+// Consultar producto por id: cualquier usuario autenticado
+router.get(
+    '/:id',
+    authMiddleware,
+    productsController.getProduct
+);
+
+// Crear productos: solo administradores
+router.post(
+    '/',
+    authMiddleware,
+    authorizeMiddleware('admin'),
+    productsController.createProduct
+);
+
+// Actualizar productos: solo administradores
+router.put(
+    '/:id',
+    authMiddleware,
+    authorizeMiddleware('admin'),
+    productsController.updateProduct
+);
+
+// Eliminar productos: solo administradores
+router.delete(
+    '/:id',
+    authMiddleware,
+    authorizeMiddleware('admin'),
+    productsController.deleteProduct
+);
 
 module.exports = router;
