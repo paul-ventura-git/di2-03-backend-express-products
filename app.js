@@ -9,10 +9,11 @@ const ordersRoutes = require("./routes/orders.routes");
 const app = express();
 
 // Validar configuración
+/*
 if (!process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET is not configured');
 }
-
+*/
 const swaggerUi = require('swagger-ui-express');
 const swaggerSpec = require('./docs/swagger');
 
